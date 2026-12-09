@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pet Profile Service - Admin (test nội bộ)</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f7fbfa;
+        margin: 30px;
+        color: #2d3b3a;
+      }
+      h2 {
+        color: #3a9a85;
+      }
+      form.add {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      input {
+        padding: 8px 10px;
+        border: 1.5px solid #d5e5e2;
+        border-radius: 8px;
+      }
+      button {
+        background: #4fb8a1;
+        color: #fff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button.del {
+        background: #d9534f;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+      }
+      th {
+        background: #e6f6f2;
+        color: #3a9a85;
+        text-align: left;
+        padding: 10px;
+      }
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #e3eeec;
+      }
+      form.inline {
+        display: inline;
+      }
+      a {
+        color: #3a9a85;
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Hồ sơ thú cưng (công cụ test nội bộ, không cần đăng nhập)</h2>
+    <form class="add" method="post" action="/admin/pets">
+      <input name="name" placeholder="Tên thú cưng" required />
+      <input name="user_id" type="number" placeholder="ID chủ nuôi" required />
+      <button type="submit">Thêm</button>
+    </form>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Tên thú cưng</th>
+        <th>ID chủ nuôi</th>
+        <th>Thao tác</th>
+      </tr>
+      {% for pet in pets %}
+      <tr>
+        <td>{{ pet.id }}</td>
+        <td>{{ pet.name }}</td>
+        <td>{{ pet.user_id }}</td>
+        <td>
+          <a href="/admin/pets/{{ pet.id }}/edit">Sửa</a>
+          <form
+            class="inline"
+            method="post"
+            action="/admin/pets/{{ pet.id }}/delete"
+            onsubmit="return confirm('Xóa hồ sơ này?');"
+          >
+            <button class="del" type="submit">Xóa</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4">Chưa có hồ sơ nào.</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>

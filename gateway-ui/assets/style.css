@@ -1,0 +1,420 @@
+/* PawPay - giao diện dễ thương dùng chung cho mọi trang */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap");
+
+:root {
+  --mint: #5cc4a8;
+  --mint-dark: #2e9a80;
+  --mint-light: #e8f8f2;
+  --orange: #ff9a62;
+  --pink: #ffdbe5;
+  --yellow: #fff2c2;
+  --text: #3a3a4a;
+  --muted: #8a8794;
+  --danger: #e5566b;
+  --bg: #fff9f1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22200%22%20height=%22200%22%20viewBox=%220%200%20200%20200%22%3E%3Cg%20transform=%22translate%2850%2056%29%20rotate%28-18%29%22%3E%3Cg%20fill=%22%23f8e7d5%22%3E%3Cellipse%20cx=%220%22%20cy=%2212%22%20rx=%2213%22%20ry=%2210.5%22/%3E%3Cellipse%20cx=%22-17%22%20cy=%22-5%22%20rx=%225.2%22%20ry=%226.6%22%20transform=%22rotate%28-28%20-17%20-5%29%22/%3E%3Cellipse%20cx=%22-6.5%22%20cy=%22-14.5%22%20rx=%225.4%22%20ry=%227%22/%3E%3Cellipse%20cx=%226.5%22%20cy=%22-14.5%22%20rx=%225.4%22%20ry=%227%22/%3E%3Cellipse%20cx=%2217%22%20cy=%22-5%22%20rx=%225.2%22%20ry=%226.6%22%20transform=%22rotate%2828%2017%20-5%29%22/%3E%3C/g%3E%3C/g%3E%3Cg%20transform=%22translate%28150%20156%29%20rotate%2816%29%22%3E%3Cg%20fill=%22%23e3f3ed%22%3E%3Cellipse%20cx=%220%22%20cy=%2212%22%20rx=%2213%22%20ry=%2210.5%22/%3E%3Cellipse%20cx=%22-17%22%20cy=%22-5%22%20rx=%225.2%22%20ry=%226.6%22%20transform=%22rotate%28-28%20-17%20-5%29%22/%3E%3Cellipse%20cx=%22-6.5%22%20cy=%22-14.5%22%20rx=%225.4%22%20ry=%227%22/%3E%3Cellipse%20cx=%226.5%22%20cy=%22-14.5%22%20rx=%225.4%22%20ry=%227%22/%3E%3Cellipse%20cx=%2217%22%20cy=%22-5%22%20rx=%225.2%22%20ry=%226.6%22%20transform=%22rotate%2828%2017%20-5%29%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  color: var(--text);
+}
+
+/* Hàng thú cưng ở cuối mỗi trang */
+body::after {
+  content: "🐶 🐱 🐰 🐹 🐦 🐼";
+  display: block;
+  position: relative;
+  z-index: -1; /* nằm dưới mọi nội dung và cửa sổ nhập liệu, không bị đè lên form */
+  pointer-events: none;
+  text-align: center;
+  font-size: 30px;
+  letter-spacing: 8px;
+  padding: 28px 0 22px;
+}
+body.login::after {
+  display: none;
+}
+
+/* ---------- Thanh menu ---------- */
+body .topbar {
+  background: linear-gradient(90deg, var(--mint-light), #fff1e4);
+  border-bottom: 3px solid #ffe3c9;
+  box-shadow: 0 4px 14px rgba(255, 154, 98, 0.12);
+}
+body .topbar .logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--mint-dark);
+}
+body .topbar a,
+body .topbar button {
+  font-family: inherit;
+  font-weight: 700;
+  padding: 6px 14px;
+  margin-left: 6px;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+body .topbar a:hover,
+body .topbar button:hover {
+  background: #fff;
+}
+
+/* ---------- Khung đăng nhập ---------- */
+.auth-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(232, 248, 242, 0.92),
+    rgba(255, 238, 222, 0.92)
+  );
+}
+
+.card {
+  background: #fff;
+  border-radius: 26px;
+  padding: 32px;
+  width: 100%;
+  max-width: 420px;
+  border: 2px solid rgba(92, 196, 168, 0.18);
+  box-shadow: 0 12px 28px rgba(255, 154, 98, 0.14);
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.brand .animals {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 46px;
+  line-height: 1.1;
+}
+.brand .animals span {
+  display: inline-block;
+  animation: bob 2.4s ease-in-out infinite;
+}
+.brand .animals span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.brand .animals span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.brand .animals span:nth-child(4) {
+  animation-delay: 0.6s;
+}
+.brand .animals span:nth-child(5) {
+  animation-delay: 0.8s;
+}
+.brand h1 {
+  margin: 8px 0 0;
+  color: var(--mint-dark);
+  font-size: 32px;
+  font-weight: 800;
+}
+.brand p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand .animals span {
+    animation: none;
+  }
+}
+
+/* ---------- Form ---------- */
+.field {
+  margin-bottom: 16px;
+}
+.field label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #ead9c8;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 15px;
+  background: #fffdfa;
+  outline: none;
+}
+.field input:focus {
+  border-color: var(--mint);
+  background: #fff;
+}
+
+.btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6bd0b4, #43b497);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(46, 154, 128, 0.35);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 rgba(46, 154, 128, 0.35);
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(46, 154, 128, 0.35);
+}
+.btn:disabled {
+  background: #cfe6df;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+.btn-orange {
+  background: linear-gradient(135deg, #ffb07f, #ff8f55);
+  box-shadow: 0 4px 0 rgba(255, 143, 85, 0.4);
+}
+.btn-orange:hover {
+  box-shadow: 0 5px 0 rgba(255, 143, 85, 0.4);
+}
+.btn-orange:active {
+  box-shadow: 0 1px 0 rgba(255, 143, 85, 0.4);
+}
+.btn-orange:disabled {
+  background: #f6dccb;
+}
+
+/* ---------- Thông báo ---------- */
+.alert {
+  padding: 11px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: none;
+}
+.alert.error {
+  display: block;
+  background: #ffe9ec;
+  color: var(--danger);
+}
+.alert.success {
+  display: block;
+  background: var(--mint-light);
+  color: var(--mint-dark);
+}
+
+/* ---------- Thẻ thú cưng và dịch vụ (trang thanh toán) ---------- */
+.pet-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--yellow);
+  border-radius: 20px;
+  padding: 12px 16px;
+  margin-top: 6px;
+}
+.pet-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+.pet-meta .name {
+  font-size: 20px;
+  font-weight: 800;
+}
+.pet-meta .sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.service-title {
+  margin: 16px 0 4px;
+  font-weight: 800;
+  color: var(--mint-dark);
+}
+.bill {
+  border-radius: 16px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.bill:hover {
+  background: #fffaf3;
+}
+.bill:has(input:checked) {
+  background: var(--mint-light);
+  border-color: var(--mint);
+}
+.bill .icon {
+  font-size: 26px;
+}
+
+/* Ô gợi ý nhỏ */
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+/* ================= Đợt làm đẹp: ảnh thú cưng, thẻ, hiệu ứng ================= */
+::selection {
+  background: #bfe9dc;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* Menu dính trên đầu khi cuộn */
+body .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+  background: linear-gradient(
+    90deg,
+    rgba(232, 248, 242, 0.94),
+    rgba(255, 241, 228, 0.94)
+  );
+}
+body .topbar a {
+  color: var(--mint-dark);
+}
+body .topbar a:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+/* Khung ảnh tròn của thú cưng (ảnh thật hoặc hình minh họa theo loài) */
+.pet-avatar {
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(255, 154, 98, 0.22);
+}
+.pet-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Thẻ nổi nhẹ khi rê chuột, dễ thương hơn */
+.page .card {
+  border-radius: 28px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.page .card:hover {
+  box-shadow: 0 16px 34px rgba(255, 154, 98, 0.2);
+}
+
+/* Tiêu đề mục có dấu chân nhỏ */
+.page h2::before {
+  content: "🐾";
+  margin-right: 8px;
+  font-size: 0.9em;
+}
+
+/* Nhãn trạng thái bo tròn mềm */
+.badge {
+  letter-spacing: 0.1px;
+}
+
+/* Ô nhập, ô chọn đồng bộ với bo tròn của trang */
+.field select,
+.field textarea {
+  border-color: #ead9c8 !important;
+  background: #fffdfa !important;
+}
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--mint) !important;
+  background: #fff !important;
+  outline: none;
+}
+
+/* Thông báo xuất hiện mượt */
+.alert.error,
+.alert.success {
+  animation: pop 0.25s ease-out;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Bảng: dòng rê chuột */
+table tbody tr {
+  transition: background 0.15s;
+}
+table tbody tr:hover {
+  background: #fffaf3;
+}
+
+/* Hàng emoji cuối trang dễ thương hơn */
+body::after {
+  opacity: 0.85;
+}
+
+@media (max-width: 640px) {
+  body .topbar {
+    padding: 10px 12px;
+  }
+  body .topbar a,
+  body .topbar button {
+    margin-left: 2px;
+    padding: 6px 9px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page .card,
+  body .topbar a {
+    transition: none;
+  }
+}

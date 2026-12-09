@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "1/qjzOCNLqL+jFJpl+ZFs9/FuMLAnB7VIkxrxGyYQuw=",
+  "Source": "OtpService",
+  "BasePath": "_content/OtpService",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

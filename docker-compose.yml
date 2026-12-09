@@ -1,0 +1,117 @@
+# PawPay chạy bằng Docker. Đặt file này ở thư mục gốc dự án (cùng cấp với user-service, pet-service...).
+#   1. copy .env.example .env      (rồi chọn framework trong COMPOSE_PROFILES)
+#   2. docker compose up --build
+#   3. node seed.js                (nạp dữ liệu mẫu, chạy trên máy bạn)
+#   4. mở http://localhost:8000/public/login.php
+# Pet và Shop có hai bản (FastAPI, Django) dùng chung hợp đồng API; profile quyết định bản nào chạy.
+
+x-jwt: &jwt
+  JWT_SECRET: ${JWT_SECRET:-pawpay_dev_secret_2026}
+
+services:
+  # ---------- User Service (Node.js) ----------
+  user:
+    build: { context: ., dockerfile: docker/user.Dockerfile }
+    environment: { <<: *jwt }
+    ports: ["3001:3001"]
+    volumes: ["user-data:/data"]
+
+  # ---------- Pet Service: chọn MỘT bản bằng profile ----------
+  pet-fastapi:
+    profiles: ["pet-fastapi"]
+    build: { context: ., dockerfile: docker/pet-fastapi.Dockerfile }
+    environment: { <<: *jwt }
+    ports: ["3002:3002"]
+    volumes: ["pet-data:/data"]
+    networks: { default: { aliases: ["pet"] } }
+
+  pet-django:
+    profiles: ["pet-django"]
+    build: { context: ., dockerfile: docker/pet-django.Dockerfile }
+    environment: { <<: *jwt }
+    ports: ["3002:3002"]
+    volumes: ["pet-django-data:/data"]
+    networks: { default: { aliases: ["pet"] } }
+
+  # ---------- Shop Service: chọn MỘT bản bằng profile ----------
+  shop-fastapi:
+    profiles: ["shop-fastapi"]
+    build: { context: ., dockerfile: docker/shop-fastapi.Dockerfile }
+    environment: { <<: *jwt, PET_URL: "http://pet:3002", BILLING_URL: "http://billing:3003" }
+    ports: ["3006:3006"]
+    volumes: ["shop-data:/data"]
+    networks: { default: { aliases: ["shop"] } }
+
+  shop-django:
+    profiles: ["shop-django"]
+    build: { context: ., dockerfile: docker/shop-django.Dockerfile }
+    environment: { <<: *jwt, PET_URL: "http://pet:3002", BILLING_URL: "http://billing:3003" }
+    ports: ["3006:3006"]
+    volumes: ["shop-django-data:/data"]
+    networks: { default: { aliases: ["shop"] } }
+
+  # ---------- Billing Service (Java) ----------
+  billing:
+    build: { context: ., dockerfile: docker/billing.Dockerfile }
+    environment: { <<: *jwt }
+    ports: ["3003:3003"]
+    volumes: ["billing-data:/app/data"]
+
+  # ---------- Payment Service (Go) + PostgreSQL ----------
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: pawpay_payment
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pawpay_payment"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  payment:
+    build: { context: ., dockerfile: docker/payment.Dockerfile }
+    environment:
+      <<: *jwt
+      DATABASE_URL: "postgres://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/pawpay_payment?sslmode=disable"
+      USER_SERVICE_URL: "http://user:3001"
+      BILLING_SERVICE_URL: "http://billing:3003"
+      OTP_SERVICE_URL: "http://otp:3005"
+    depends_on: { postgres: { condition: service_healthy } }
+    ports: ["3004:3004"]
+
+  # ---------- OTP & Notification Service (C#) ----------
+  otp:
+    build: { context: ., dockerfile: docker/otp.Dockerfile }
+    environment:
+      <<: *jwt
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+    ports: ["3005:3005"]
+    volumes: ["otp-data:/data"]
+
+  # ---------- Gateway + Web UI (PHP) ----------
+  gateway:
+    build: { context: ., dockerfile: docker/gateway.Dockerfile }
+    environment:
+      USER_SERVICE_URL: "http://user:3001"
+      PET_SERVICE_URL: "http://pet:3002"
+      BILLING_SERVICE_URL: "http://billing:3003"
+      PAYMENT_SERVICE_URL: "http://payment:3004"
+      OTP_SERVICE_URL: "http://otp:3005"
+      SHOP_SERVICE_URL: "http://shop:3006"
+    ports: ["8000:8000"]
+    depends_on: [user, billing, payment, otp]
+
+volumes:
+  user-data:
+  pet-data:
+  pet-django-data:
+  shop-data:
+  shop-django-data:
+  billing-data:
+  pg-data:
+  otp-data:

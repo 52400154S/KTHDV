@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sửa hồ sơ thú cưng</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f7fbfa;
+        margin: 30px;
+        color: #2d3b3a;
+      }
+      h2 {
+        color: #3a9a85;
+      }
+      form {
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        max-width: 360px;
+      }
+      label {
+        display: block;
+        margin: 10px 0 4px;
+        font-weight: 600;
+      }
+      input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1.5px solid #d5e5e2;
+        border-radius: 8px;
+        box-sizing: border-box;
+      }
+      button {
+        margin-top: 16px;
+        background: #4fb8a1;
+        color: #fff;
+        border: none;
+        padding: 9px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      a {
+        margin-left: 12px;
+        color: #3a9a85;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Sửa hồ sơ #{{ pet.id }}</h2>
+    <form method="post" action="/admin/pets/{{ pet.id }}/edit">
+      <label>Tên thú cưng</label>
+      <input name="name" value="{{ pet.name }}" required />
+      <label>ID chủ nuôi</label>
+      <input name="user_id" type="number" value="{{ pet.user_id }}" required />
+      <button type="submit">Lưu</button><a href="/admin/pets">Hủy</a>
+    </form>
+  </body>
+</html>

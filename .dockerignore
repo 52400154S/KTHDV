@@ -1,0 +1,15 @@
+# Loại các thư mục nặng và sinh tự động để build nhanh, nhẹ
+**/venv
+**/node_modules
+**/target
+**/__pycache__
+**/bin
+**/obj
+**/staticfiles
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.pyc
+**/data
+.git
+*.zip

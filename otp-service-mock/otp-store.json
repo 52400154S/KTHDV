@@ -1,0 +1,10 @@
+[
+    {
+        "id": 1,
+        "transaction_id": 2,
+        "code": "518218",
+        "expires_at": "2026-10-04T08:43:26+02:00",
+        "used": true,
+        "email": "tram@gmail.com"
+    }
+]
